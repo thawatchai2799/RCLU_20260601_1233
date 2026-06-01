@@ -1,0 +1,40 @@
+{
+  "svhn": {
+    "rcluw2pi": {
+      "mean": 0.9589,
+      "std": 0.0014
+    },
+    "rcluw10": {
+      "mean": 0.9579,
+      "std": 0.0013
+    },
+    "_ttests": [
+      {
+        "pair": "rcluw2pi vs rcluw10",
+        "mean_a": 0.9589,
+        "mean_b": 0.9579,
+        "p_value": 0.3091,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  },
+  "fashionmnist": {
+    "rcluw2pi": {
+      "mean": 0.8941,
+      "std": 0.0018
+    },
+    "rcluw10": {
+      "mean": 0.8944,
+      "std": 0.0013
+    },
+    "_ttests": [
+      {
+        "pair": "rcluw2pi vs rcluw10",
+        "mean_a": 0.8941,
+        "mean_b": 0.8944,
+        "p_value": 0.8251,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  }
+}

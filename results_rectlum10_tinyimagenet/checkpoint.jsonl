@@ -1,0 +1,5 @@
+{"dataset": "tinyimagenet", "activation": "rectlum10", "seed": 0, "final_acc": 0.4384, "best_acc": 0.4402, "seconds": 4224.8}
+{"dataset": "tinyimagenet", "activation": "rectlum10", "seed": 1, "final_acc": 0.4344, "best_acc": 0.4349, "seconds": 4215.1}
+{"dataset": "tinyimagenet", "activation": "rectlum10", "seed": 2, "final_acc": 0.4299, "best_acc": 0.4308, "seconds": 4150.0}
+{"dataset": "tinyimagenet", "activation": "rectlum10", "seed": 3, "final_acc": 0.3617, "best_acc": 0.3631, "seconds": 4050.9}
+{"dataset": "tinyimagenet", "activation": "rectlum10", "seed": 4, "final_acc": 0.4146, "best_acc": 0.4153, "seconds": 4070.0}

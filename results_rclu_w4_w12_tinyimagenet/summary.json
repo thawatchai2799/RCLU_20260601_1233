@@ -1,0 +1,21 @@
+{
+  "tinyimagenet": {
+    "rcluw4": {
+      "mean": 0.4778,
+      "std": 0.0077
+    },
+    "rcluw12": {
+      "mean": 0.482,
+      "std": 0.0027
+    },
+    "_ttests": [
+      {
+        "pair": "rcluw4 vs rcluw12",
+        "mean_a": 0.4778,
+        "mean_b": 0.482,
+        "p_value": 0.3484,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  }
+}

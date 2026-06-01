@@ -1,0 +1,5 @@
+{"dataset": "cifar100", "activation": "rectlum10", "seed": 0, "final_acc": 0.5791, "best_acc": 0.5795, "seconds": 585.2}
+{"dataset": "cifar100", "activation": "rectlum10", "seed": 1, "final_acc": 0.5656, "best_acc": 0.5691, "seconds": 558.9}
+{"dataset": "cifar100", "activation": "rectlum10", "seed": 2, "final_acc": 0.5796, "best_acc": 0.5798, "seconds": 558.9}
+{"dataset": "cifar100", "activation": "rectlum10", "seed": 3, "final_acc": 0.5819, "best_acc": 0.5819, "seconds": 560.9}
+{"dataset": "cifar100", "activation": "rectlum10", "seed": 4, "final_acc": 0.5614, "best_acc": 0.5646, "seconds": 566.1}

@@ -1,0 +1,242 @@
+[
+  {
+    "dataset": "mnist",
+    "activation": "rcluw8",
+    "seed": 0,
+    "final_acc": 0.9825,
+    "best_acc": 0.983,
+    "seconds": 264.3
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw8",
+    "seed": 1,
+    "final_acc": 0.9825,
+    "best_acc": 0.983,
+    "seconds": 267.1
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw8",
+    "seed": 2,
+    "final_acc": 0.9829,
+    "best_acc": 0.9834,
+    "seconds": 270.1
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw8",
+    "seed": 3,
+    "final_acc": 0.9832,
+    "best_acc": 0.9837,
+    "seconds": 267.5
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw8",
+    "seed": 4,
+    "final_acc": 0.9845,
+    "best_acc": 0.9847,
+    "seconds": 268.4
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw12",
+    "seed": 0,
+    "final_acc": 0.9839,
+    "best_acc": 0.9843,
+    "seconds": 268.2
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw12",
+    "seed": 1,
+    "final_acc": 0.9843,
+    "best_acc": 0.9843,
+    "seconds": 268.0
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw12",
+    "seed": 2,
+    "final_acc": 0.9841,
+    "best_acc": 0.9844,
+    "seconds": 268.4
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw12",
+    "seed": 3,
+    "final_acc": 0.9827,
+    "best_acc": 0.9828,
+    "seconds": 271.0
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rcluw12",
+    "seed": 4,
+    "final_acc": 0.9845,
+    "best_acc": 0.9848,
+    "seconds": 270.9
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw8",
+    "seed": 0,
+    "final_acc": 0.8939,
+    "best_acc": 0.8944,
+    "seconds": 367.7
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw8",
+    "seed": 1,
+    "final_acc": 0.8947,
+    "best_acc": 0.8948,
+    "seconds": 372.6
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw8",
+    "seed": 2,
+    "final_acc": 0.893,
+    "best_acc": 0.8932,
+    "seconds": 367.5
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw8",
+    "seed": 3,
+    "final_acc": 0.8935,
+    "best_acc": 0.8942,
+    "seconds": 367.1
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw8",
+    "seed": 4,
+    "final_acc": 0.8947,
+    "best_acc": 0.8962,
+    "seconds": 367.4
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw12",
+    "seed": 0,
+    "final_acc": 0.8929,
+    "best_acc": 0.893,
+    "seconds": 368.4
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw12",
+    "seed": 1,
+    "final_acc": 0.8924,
+    "best_acc": 0.8924,
+    "seconds": 367.4
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw12",
+    "seed": 2,
+    "final_acc": 0.8952,
+    "best_acc": 0.8952,
+    "seconds": 368.4
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw12",
+    "seed": 3,
+    "final_acc": 0.8926,
+    "best_acc": 0.8938,
+    "seconds": 369.3
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rcluw12",
+    "seed": 4,
+    "final_acc": 0.8921,
+    "best_acc": 0.893,
+    "seconds": 367.8
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw8",
+    "seed": 0,
+    "final_acc": 0.6327,
+    "best_acc": 0.6336,
+    "seconds": 368.4
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw8",
+    "seed": 1,
+    "final_acc": 0.6324,
+    "best_acc": 0.6331,
+    "seconds": 367.4
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw8",
+    "seed": 2,
+    "final_acc": 0.6348,
+    "best_acc": 0.636,
+    "seconds": 369.6
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw8",
+    "seed": 3,
+    "final_acc": 0.6292,
+    "best_acc": 0.6323,
+    "seconds": 366.3
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw8",
+    "seed": 4,
+    "final_acc": 0.6374,
+    "best_acc": 0.639,
+    "seconds": 368.3
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw12",
+    "seed": 0,
+    "final_acc": 0.6261,
+    "best_acc": 0.6274,
+    "seconds": 369.4
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw12",
+    "seed": 1,
+    "final_acc": 0.6348,
+    "best_acc": 0.6361,
+    "seconds": 369.5
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw12",
+    "seed": 2,
+    "final_acc": 0.6305,
+    "best_acc": 0.6305,
+    "seconds": 366.9
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw12",
+    "seed": 3,
+    "final_acc": 0.6325,
+    "best_acc": 0.6325,
+    "seconds": 369.2
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rcluw12",
+    "seed": 4,
+    "final_acc": 0.6329,
+    "best_acc": 0.6337,
+    "seconds": 366.0
+  }
+]

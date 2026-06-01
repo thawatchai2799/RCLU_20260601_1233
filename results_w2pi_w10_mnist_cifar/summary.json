@@ -1,0 +1,59 @@
+{
+  "cifar100": {
+    "rcluw2pi": {
+      "mean": 0.6279,
+      "std": 0.0027
+    },
+    "rcluw10": {
+      "mean": 0.6327,
+      "std": 0.0019
+    },
+    "_ttests": [
+      {
+        "pair": "rcluw2pi vs rcluw10",
+        "mean_a": 0.6279,
+        "mean_b": 0.6327,
+        "p_value": 0.02187,
+        "verdict": "rcluw10 > rcluw2pi"
+      }
+    ]
+  },
+  "cifar10": {
+    "rcluw2pi": {
+      "mean": 0.8948,
+      "std": 0.0044
+    },
+    "rcluw10": {
+      "mean": 0.895,
+      "std": 0.0013
+    },
+    "_ttests": [
+      {
+        "pair": "rcluw2pi vs rcluw10",
+        "mean_a": 0.8948,
+        "mean_b": 0.895,
+        "p_value": 0.9475,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  },
+  "mnist": {
+    "rcluw2pi": {
+      "mean": 0.9833,
+      "std": 0.0005
+    },
+    "rcluw10": {
+      "mean": 0.9833,
+      "std": 0.0006
+    },
+    "_ttests": [
+      {
+        "pair": "rcluw2pi vs rcluw10",
+        "mean_a": 0.9833,
+        "mean_b": 0.9833,
+        "p_value": 0.8767,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  }
+}

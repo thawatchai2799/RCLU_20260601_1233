@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCLU — Raised-Cosine Linear Unit</title>
+<style>
+  :root{
+    --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --soft:#f6f8fa;
+    --border:#d1d9e0; --link:#0969da; --accent:#e8702a; --code:#1f2328;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.6;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:48px 24px 96px;}
+  h1,h2,h3{line-height:1.25; font-weight:600; margin-top:1.8em; margin-bottom:.6em;}
+  h1{font-size:2em; margin-top:0; border-bottom:1px solid var(--border); padding-bottom:.3em;}
+  h2{font-size:1.45em; border-bottom:1px solid var(--border); padding-bottom:.3em;}
+  h3{font-size:1.15em;}
+  p{margin:.6em 0;}
+  a{color:var(--link); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  code{
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    font-size:.88em; background:var(--soft); padding:.15em .4em; border-radius:6px;
+    color:var(--code);
+  }
+  pre{
+    background:var(--soft); border:1px solid var(--border); border-radius:8px;
+    padding:14px 16px; overflow:auto; line-height:1.45;
+  }
+  pre code{background:none; padding:0; font-size:.86em;}
+  table{border-collapse:collapse; width:100%; margin:1em 0; font-size:.94em; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--border); padding:7px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--soft); font-weight:600;}
+  tr:nth-child(2n) td{background:#fbfcfd;}
+  blockquote{
+    margin:1em 0; padding:.4em 1em; color:var(--muted);
+    border-left:4px solid var(--accent); background:#fff7f2; border-radius:0 6px 6px 0;
+  }
+  blockquote p{margin:.3em 0;}
+  hr{border:0; border-top:1px solid var(--border); margin:2.2em 0;}
+  .lead{color:var(--muted); font-size:1.05em;}
+  .tag{display:inline-block; background:#fbe6d8; color:#b4531a; border:1px solid var(--accent);
+       border-radius:999px; padding:1px 10px; font-size:.8em; font-weight:600;}
+  ul{padding-left:1.4em;} li{margin:.25em 0;}
+  footer{margin-top:3em; padding-top:1.2em; border-top:1px solid var(--border); color:var(--muted); font-size:.9em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>RCLU — Raised-Cosine Linear Unit</h1>
+
+<p class="lead">Reference implementation and experiment scripts for the paper
+<strong>“RCLU: A Smooth Compact-Support Raised-Cosine Linear Unit with a Tunable
+Width Parameter for Image Classification.”</strong></p>
+
+<p>RCLU is an activation function built by the same three-step recipe as GELU
+(define a probability density → integrate to a CDF → multiply by the input
+<code>x</code>), but with a <strong>raised-cosine density on a finite
+interval</strong>. The result is an activation that is <strong>twice
+continuously differentiable (C²)</strong> <em>and</em> has <strong>compact
+support</strong>: it is exactly <code>0</code> to the left of its support and
+exactly the identity to its right, with a single width parameter <code>W</code>
+controlling the size of the smooth transition region.</p>
+
+<p>This repository contains the exact scripts used to produce the tables and
+figures in the paper. Every script shares one fixed training protocol, so all
+activations are compared on an apples-to-apples basis.</p>
+
+<hr>
+
+<h2 id="requirements">1. Requirements</h2>
+<ul>
+  <li><strong>Python ≥ 3.9</strong></li>
+  <li>PyTorch and torchvision (GPU strongly recommended for SVHN/CIFAR/Tiny ImageNet)</li>
+  <li>NumPy, SciPy, pandas, matplotlib</li>
+</ul>
+<p>Install everything with:</p>
+<pre><code>pip install -r requirements.txt</code></pre>
+<p>For GPU support, install the PyTorch build matching your CUDA version from
+<a href="https://pytorch.org/get-started/locally/">pytorch.org/get-started/locally</a>
+instead of the plain <code>pip</code> wheels.</p>
+<p>The standard datasets (MNIST, Fashion-MNIST, SVHN, CIFAR-10, CIFAR-100) are
+downloaded automatically by torchvision on first run. Tiny ImageNet is handled
+separately — see Section&nbsp;7.</p>
+
+<hr>
+
+<h2 id="activations">2. The activations</h2>
+
+<p><strong>RCLU (Raised-Cosine Linear Unit)</strong> — <code>RCLU(x) = x · F(x)</code>,
+where <code>F</code> is the raised-cosine CDF on the symmetric interval
+<code>[−W/2, +W/2]</code>:</p>
+<pre><code>F(x) = (1 / 2π)·sin(2π x / W) + x/W + 1/2      for −W/2 ≤ x &lt; W/2
+F(x) = 0                                        for x &lt; −W/2
+F(x) = 1                                        for x ≥ +W/2</code></pre>
+<p><code>W</code> is the only hyperparameter (the support width). The default is
+<code>W = 4</code>.</p>
+
+<p><strong>RectLU v1 (Rectangle Linear Unit, legacy baseline)</strong> — the
+original single-parameter activation of Chomsiri &amp; Noiumkar (DAMT-NCON),
+re-implemented here under this paper’s architecture and protocol for a fair
+comparison:</p>
+<pre><code>RectLU(x) = 0                  for x &lt; L
+          = x · (x − L)² · m   for L ≤ x &lt; 0      (cubic central branch)
+          = x                  for x ≥ 0
+with  L = −√(1/m),  R = 0.      default m = 10</code></pre>
+
+<p><strong>Baselines</strong> — ReLU, ELU, GELU, and Swish (SiLU) are the
+standard PyTorch implementations.</p>
+
+<h3>Activation registry keys</h3>
+<p>The scripts select activations by string name. The keys understood by the
+registry are:</p>
+<table>
+<thead><tr><th>Key</th><th>Activation</th></tr></thead>
+<tbody>
+<tr><td><code>rclu</code></td><td>RCLU with <code>W = 4</code> (default)</td></tr>
+<tr><td><code>rcluw2pi</code></td><td>RCLU with <code>W = 2π ≈ 6.283</code> (natural bump width)</td></tr>
+<tr><td><code>rcluw8</code></td><td>RCLU with <code>W = 8</code></td></tr>
+<tr><td><code>rcluw10</code></td><td>RCLU with <code>W = 10</code></td></tr>
+<tr><td><code>rcluw12</code></td><td>RCLU with <code>W = 12</code></td></tr>
+<tr><td><code>relu</code></td><td>ReLU</td></tr>
+<tr><td><code>elu</code></td><td>ELU</td></tr>
+<tr><td><code>gelu</code></td><td>GELU</td></tr>
+<tr><td><code>swish</code> (or <code>silu</code>)</td><td>Swish / SiLU</td></tr>
+<tr><td><code>rectlum10</code></td><td>RectLU v1 with <code>m = 10</code></td></tr>
+</tbody>
+</table>
+<p>Dataset keys are: <code>mnist</code>, <code>fashionmnist</code>,
+<code>svhn</code>, <code>cifar10</code>, <code>cifar100</code>,
+<code>tinyimagenet</code>.</p>
+
+<hr>
+
+<h2 id="quickstart">3. Quick start</h2>
+<p>Run the main comparison on the three core datasets with default settings
+(RCLU <code>W = 4</code> vs ReLU/ELU/GELU/Swish, 5 seeds, 30 epochs):</p>
+<pre><code>python rclu_main_MNIST_CIFAR10_CIFAR100.py</code></pre>
+<p>Run a single dataset only, or do a fast smoke test first:</p>
+<pre><code># CIFAR-100 only
+python rclu_main_MNIST_CIFAR10_CIFAR100.py --datasets cifar100
+
+# quick check: 2 seeds, 15 epochs
+python rclu_main_MNIST_CIFAR10_CIFAR100.py --datasets cifar100 --seeds 2 --epochs 15</code></pre>
+
+<hr>
+
+<h2 id="scripts">4. Scripts</h2>
+<p>The ten scripts fall into four groups. All of them write their results to a
+per-script output directory (see Section&nbsp;6) and can be resumed if
+interrupted.</p>
+
+<h3>A. Main comparison — RCLU (W = 4) vs the four baselines</h3>
+<p>These two scripts together cover the five-dataset main comparison (Table I /
+Table II of the paper). Activations: <code>rclu, relu, elu, gelu, swish</code>.</p>
+<table>
+<thead><tr><th>Script</th><th>Datasets</th><th>Default output dir</th></tr></thead>
+<tbody>
+<tr><td><code>rclu_main_MNIST_CIFAR10_CIFAR100.py</code></td><td>MNIST, CIFAR-10, CIFAR-100</td><td><code>./results_main_mnist_cifar</code></td></tr>
+<tr><td><code>rclu_main_FASHIONMNIST_SVHN.py</code></td><td>Fashion-MNIST, SVHN</td><td><code>./results_main_fashion_svhn</code></td></tr>
+</tbody>
+</table>
+<pre><code>python rclu_main_MNIST_CIFAR10_CIFAR100.py
+python rclu_main_FASHIONMNIST_SVHN.py</code></pre>
+
+<h3>B. Width ablation — the role of W</h3>
+<p>These supply the extra width values for the W-ablation study (Section IV-E,
+Fig.&nbsp;7, Table III). Combined with <code>rclu</code> (W = 4) from group A,
+they give the full sweep <code>W ∈ {4, 2π, 8, 10, 12}</code>.</p>
+<table>
+<thead><tr><th>Script</th><th>Activations</th><th>Datasets</th><th>Default output dir</th></tr></thead>
+<tbody>
+<tr><td><code>rclu_w8_w12_MNIST_CIFAR10_CIFAR100.py</code></td><td><code>rcluw8, rcluw12</code></td><td>MNIST, CIFAR-10, CIFAR-100</td><td><code>./results_w8w12_mnist_cifar</code></td></tr>
+<tr><td><code>rclu_w8_w12_FASHIONMNIST_SVHN.py</code></td><td><code>rcluw8, rcluw12</code></td><td>Fashion-MNIST, SVHN</td><td><code>./results_w8w12_fashion_svhn</code></td></tr>
+<tr><td><code>rclu_w2pi_w10_MNIST_CIFAR10_CIFAR100.py</code></td><td><code>rcluw2pi, rcluw10</code></td><td>MNIST, CIFAR-10, CIFAR-100</td><td><code>./results_w2pi_w10_mnist_cifar</code></td></tr>
+<tr><td><code>rclu_w2pi_w10_FASHIONMNIST_SVHN.py</code></td><td><code>rcluw2pi, rcluw10</code></td><td>Fashion-MNIST, SVHN</td><td><code>./results_w2pi_w10_fashion_svhn</code></td></tr>
+</tbody>
+</table>
+<pre><code>python rclu_w8_w12_MNIST_CIFAR10_CIFAR100.py
+python rclu_w2pi_w10_MNIST_CIFAR10_CIFAR100.py</code></pre>
+
+<h3>C. Tiny ImageNet — a benchmark harder than CIFAR-100</h3>
+<p>64×64 RGB images, 200 classes (Section IV-F, Fig.&nbsp;10). These scripts add
+the options <code>--batch-size</code>, <code>--workers</code>, and
+<code>--data-root</code>, and use a deeper four-stage CNN suited to 64×64
+inputs.</p>
+<table>
+<thead><tr><th>Script</th><th>Activations</th><th>Default output dir</th></tr></thead>
+<tbody>
+<tr><td><code>RCLUw8_Swish_GELU_TinyImageNet.py</code></td><td><code>rcluw8, swish, gelu</code></td><td><code>./results_tinyimagenet</code></td></tr>
+<tr><td><code>RCLUw4_RCLUw12_TinyImageNet.py</code></td><td><code>rcluw4, rcluw12</code></td><td><code>./results_rclu_w4_w12_tinyimagenet</code></td></tr>
+</tbody>
+</table>
+<pre><code>python RCLUw8_Swish_GELU_TinyImageNet.py
+python RCLUw4_RCLUw12_TinyImageNet.py</code></pre>
+
+<h3>D. RectLU legacy baseline (Section IV-F)</h3>
+<p>The original RectLU v1 (<code>m = 10</code>) re-run under this paper’s
+protocol, used only for the RCLU-vs-RectLU comparison on the two hardest
+benchmarks.</p>
+<table>
+<thead><tr><th>Script</th><th>Datasets</th><th>Default output dir</th></tr></thead>
+<tbody>
+<tr><td><code>RectLUm10_MNIST_CIFAR10_CIFAR100.py</code></td><td>CIFAR-100 (default)</td><td><code>./results_rectlum10_mnist_cifar</code></td></tr>
+<tr><td><code>RectLUm10_TinyImageNet.py</code></td><td>Tiny ImageNet</td><td><code>./results_rectlum10_tinyimagenet</code></td></tr>
+</tbody>
+</table>
+<pre><code># RectLU on CIFAR-100 (default for this script)
+python RectLUm10_MNIST_CIFAR10_CIFAR100.py
+
+# add the easier datasets too, if desired
+python RectLUm10_MNIST_CIFAR10_CIFAR100.py --datasets cifar100 cifar10 mnist
+
+# RectLU on Tiny ImageNet
+python RectLUm10_TinyImageNet.py</code></pre>
+
+<hr>
+
+<h2 id="options">5. Command-line options</h2>
+<p>All scripts accept the following options:</p>
+<table>
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>--datasets</code></td><td>per script</td><td>One or more dataset keys to run</td></tr>
+<tr><td><code>--activations</code></td><td>per script</td><td>Override the activations to compare</td></tr>
+<tr><td><code>--seeds</code></td><td><code>5</code></td><td>Number of independent random seeds</td></tr>
+<tr><td><code>--epochs</code></td><td><code>30</code></td><td>Training epochs per run</td></tr>
+<tr><td><code>--lr</code></td><td><code>1e-3</code></td><td>Adam learning rate</td></tr>
+<tr><td><code>--outdir</code></td><td>per script</td><td>Where results are written</td></tr>
+<tr><td><code>--fresh</code></td><td>off</td><td>Ignore any saved checkpoint and start over</td></tr>
+</tbody>
+</table>
+<p>The Tiny ImageNet scripts add:</p>
+<table>
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>--batch-size</code></td><td><code>128</code></td><td>Mini-batch size</td></tr>
+<tr><td><code>--workers</code></td><td><code>4</code></td><td>DataLoader worker processes</td></tr>
+<tr><td><code>--data-root</code></td><td><code>./data</code></td><td>Where Tiny ImageNet is downloaded/extracted</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip — comparing a new activation cleanly:</strong> point
+<code>--outdir</code> at a fresh directory (or pass <code>--fresh</code>) so the
+run does not resume an older result that used a different setting.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="outputs">6. Outputs</h2>
+<p>Each run directory contains:</p>
+<ul>
+<li><strong><code>checkpoint.jsonl</code></strong> — one line per finished
+<code>(dataset, activation, seed)</code> run; used to resume an interrupted job
+automatically.</li>
+<li><strong><code>raw_results.json</code></strong> (or <code>raw_results.csv</code>)
+— every run with its final-epoch test accuracy, best accuracy, and elapsed
+seconds.</li>
+<li><strong><code>summary.json</code></strong> — mean ± standard deviation of the
+test accuracy per <code>(dataset, activation)</code>.</li>
+</ul>
+<p>These files are the direct source of the numbers reported in the paper.</p>
+
+<hr>
+
+<h2 id="tiny">7. Tiny ImageNet data</h2>
+<p>Tiny ImageNet is <strong>not</strong> part of torchvision. The Tiny ImageNet
+scripts try to download <code>tiny-imagenet-200.zip</code> (~240&nbsp;MB)
+automatically into <code>--data-root</code> (default <code>./data</code>) and
+arrange it as an <code>ImageFolder</code>.</p>
+<p>If the automatic download fails (the Stanford host is sometimes
+unreachable), download the archive manually and place it at:</p>
+<pre><code>&lt;data-root&gt;/tiny-imagenet-200.zip</code></pre>
+<p>then re-run the script — it will detect the file, extract it, and continue.
+The official test split has no public labels, so the <strong>validation split
+is used as the test set</strong>.</p>
+
+<hr>
+
+<h2 id="reproduce">8. Reproducing the paper</h2>
+<table>
+<thead><tr><th>Paper element</th><th>Script(s)</th></tr></thead>
+<tbody>
+<tr><td>Table I / II — five-dataset main comparison</td><td><code>rclu_main_*</code> (group A)</td></tr>
+<tr><td>Table III, Fig.&nbsp;7 — width ablation W ∈ {4, 2π, 8, 10, 12}</td><td>group A (<code>rclu</code>) + group B</td></tr>
+<tr><td>Fig.&nbsp;8 — gap to Swish vs. difficulty</td><td>groups A and B</td></tr>
+<tr><td>Table IV, Fig.&nbsp;10 — RCLU vs RectLU on the hard benchmarks</td><td>groups C and D</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2 id="protocol">9. Experimental protocol (identical across all scripts)</h2>
+<ul>
+<li><strong>Optimizer:</strong> Adam, learning rate <code>1e-3</code></li>
+<li><strong>Schedule:</strong> cosine annealing (<code>CosineAnnealingLR</code>, <code>T_max = epochs</code>)</li>
+<li><strong>Epochs:</strong> 30 · <strong>Seeds:</strong> 5 · <strong>Batch size:</strong> 128</li>
+<li><strong>Models:</strong> a shallow MLP for MNIST / Fashion-MNIST; a compact CNN for SVHN / CIFAR-10 / CIFAR-100; a four-stage CNN for Tiny ImageNet (64×64)</li>
+<li><strong>Augmentation:</strong> random crop (pad 4) + horizontal flip for the natural-image datasets</li>
+<li><strong>Reported metric:</strong> mean ± std of final-epoch <strong>test</strong> accuracy over the seeds (validation split for Tiny ImageNet)</li>
+</ul>
+<p>The only thing that changes between conditions is the activation function;
+every other architectural and training choice is held fixed.</p>
+
+<hr>
+
+<h2 id="cite">10. Citation</h2>
+<pre><code>@article{chomsiri_rclu,
+  title   = {RCLU: A Smooth Compact-Support Raised-Cosine Linear Unit
+             with a Tunable Width Parameter for Image Classification},
+  author  = {Chomsiri, Thawatchai},
+  year    = {2025}
+}</code></pre>
+
+<h2 id="license">License</h2>
+<p>Released under the MIT License — see the <a href="LICENSE"><code>LICENSE</code></a> file for details.</p>
+
+<footer>
+RCLU — Raised-Cosine Linear Unit · reference implementation and experiment scripts.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+[
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw4",
+    "seed": 0,
+    "final_acc": 0.4911,
+    "best_acc": 0.4911,
+    "seconds": 3404.2
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw4",
+    "seed": 1,
+    "final_acc": 0.4725,
+    "best_acc": 0.4725,
+    "seconds": 3392.7
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw4",
+    "seed": 2,
+    "final_acc": 0.4778,
+    "best_acc": 0.4785,
+    "seconds": 3393.5
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw4",
+    "seed": 3,
+    "final_acc": 0.4685,
+    "best_acc": 0.4693,
+    "seconds": 3394.5
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw4",
+    "seed": 4,
+    "final_acc": 0.4793,
+    "best_acc": 0.48,
+    "seconds": 3395.3
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw12",
+    "seed": 0,
+    "final_acc": 0.486,
+    "best_acc": 0.486,
+    "seconds": 3395.8
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw12",
+    "seed": 1,
+    "final_acc": 0.4786,
+    "best_acc": 0.48,
+    "seconds": 3393.7
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw12",
+    "seed": 2,
+    "final_acc": 0.4797,
+    "best_acc": 0.4801,
+    "seconds": 3392.5
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw12",
+    "seed": 3,
+    "final_acc": 0.4823,
+    "best_acc": 0.4823,
+    "seconds": 3394.8
+  },
+  {
+    "dataset": "tinyimagenet",
+    "activation": "rcluw12",
+    "seed": 4,
+    "final_acc": 0.4836,
+    "best_acc": 0.4836,
+    "seconds": 3394.3
+  }
+]

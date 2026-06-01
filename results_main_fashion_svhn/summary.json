@@ -1,0 +1,190 @@
+{
+  "fashionmnist": {
+    "rclu": {
+      "mean": 0.8949,
+      "std": 0.0016
+    },
+    "relu": {
+      "mean": 0.8956,
+      "std": 0.0011
+    },
+    "gelu": {
+      "mean": 0.894,
+      "std": 0.0009
+    },
+    "swish": {
+      "mean": 0.896,
+      "std": 0.0025
+    },
+    "elu": {
+      "mean": 0.8965,
+      "std": 0.0017
+    },
+    "_ttests": [
+      {
+        "pair": "rclu vs relu",
+        "mean_a": 0.8949,
+        "mean_b": 0.8956,
+        "p_value": 0.5165,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "rclu vs gelu",
+        "mean_a": 0.8949,
+        "mean_b": 0.894,
+        "p_value": 0.3577,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "rclu vs swish",
+        "mean_a": 0.8949,
+        "mean_b": 0.896,
+        "p_value": 0.5007,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "rclu vs elu",
+        "mean_a": 0.8949,
+        "mean_b": 0.8965,
+        "p_value": 0.1995,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "relu vs gelu",
+        "mean_a": 0.8956,
+        "mean_b": 0.894,
+        "p_value": 0.06356,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "relu vs swish",
+        "mean_a": 0.8956,
+        "mean_b": 0.896,
+        "p_value": 0.7829,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "relu vs elu",
+        "mean_a": 0.8956,
+        "mean_b": 0.8965,
+        "p_value": 0.3787,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "gelu vs swish",
+        "mean_a": 0.894,
+        "mean_b": 0.896,
+        "p_value": 0.2039,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "gelu vs elu",
+        "mean_a": 0.894,
+        "mean_b": 0.8965,
+        "p_value": 0.03697,
+        "verdict": "elu > gelu"
+      },
+      {
+        "pair": "swish vs elu",
+        "mean_a": 0.896,
+        "mean_b": 0.8965,
+        "p_value": 0.7315,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  },
+  "svhn": {
+    "rclu": {
+      "mean": 0.9582,
+      "std": 0.0007
+    },
+    "relu": {
+      "mean": 0.9588,
+      "std": 0.0011
+    },
+    "gelu": {
+      "mean": 0.9585,
+      "std": 0.0001
+    },
+    "swish": {
+      "mean": 0.9592,
+      "std": 0.0009
+    },
+    "elu": {
+      "mean": 0.9588,
+      "std": 0.0007
+    },
+    "_ttests": [
+      {
+        "pair": "rclu vs relu",
+        "mean_a": 0.9582,
+        "mean_b": 0.9588,
+        "p_value": 0.3694,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "rclu vs gelu",
+        "mean_a": 0.9582,
+        "mean_b": 0.9585,
+        "p_value": 0.4745,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "rclu vs swish",
+        "mean_a": 0.9582,
+        "mean_b": 0.9592,
+        "p_value": 0.1402,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "rclu vs elu",
+        "mean_a": 0.9582,
+        "mean_b": 0.9588,
+        "p_value": 0.2515,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "relu vs gelu",
+        "mean_a": 0.9588,
+        "mean_b": 0.9585,
+        "p_value": 0.5663,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "relu vs swish",
+        "mean_a": 0.9588,
+        "mean_b": 0.9592,
+        "p_value": 0.6292,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "relu vs elu",
+        "mean_a": 0.9588,
+        "mean_b": 0.9588,
+        "p_value": 0.9815,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "gelu vs swish",
+        "mean_a": 0.9585,
+        "mean_b": 0.9592,
+        "p_value": 0.2163,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "gelu vs elu",
+        "mean_a": 0.9585,
+        "mean_b": 0.9588,
+        "p_value": 0.3973,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "swish vs elu",
+        "mean_a": 0.9592,
+        "mean_b": 0.9588,
+        "p_value": 0.5835,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  }
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "dataset": "fashionmnist",
+    "activation": "rclu",
+    "seed": 0,
+    "final_acc": 0.895,
+    "best_acc": 0.896,
+    "seconds": 239.5
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "rclu",
+    "seed": 1,
+    "final_acc": 0.8977,
+    "best_acc": 0.8977,
+    "seconds": 241.7
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "rclu",
+    "seed": 2,
+    "final_acc": 0.8934,
+    "best_acc": 0.8947,
+    "seconds": 258.2
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "rclu",
+    "seed": 3,
+    "final_acc": 0.8952,
+    "best_acc": 0.8964,
+    "seconds": 238.2
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "rclu",
+    "seed": 4,
+    "final_acc": 0.8934,
+    "best_acc": 0.8957,
+    "seconds": 243.4
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "relu",
+    "seed": 0,
+    "final_acc": 0.897,
+    "best_acc": 0.897,
+    "seconds": 219.5
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "relu",
+    "seed": 1,
+    "final_acc": 0.8943,
+    "best_acc": 0.8949,
+    "seconds": 218.8
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "relu",
+    "seed": 2,
+    "final_acc": 0.8967,
+    "best_acc": 0.8969,
+    "seconds": 220.2
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "relu",
+    "seed": 3,
+    "final_acc": 0.8956,
+    "best_acc": 0.8961,
+    "seconds": 218.8
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "relu",
+    "seed": 4,
+    "final_acc": 0.8944,
+    "best_acc": 0.8956,
+    "seconds": 218.2
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "gelu",
+    "seed": 0,
+    "final_acc": 0.8927,
+    "best_acc": 0.893,
+    "seconds": 220.4
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "gelu",
+    "seed": 1,
+    "final_acc": 0.8936,
+    "best_acc": 0.8963,
+    "seconds": 218.9
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "gelu",
+    "seed": 2,
+    "final_acc": 0.8945,
+    "best_acc": 0.8954,
+    "seconds": 218.4
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "gelu",
+    "seed": 3,
+    "final_acc": 0.894,
+    "best_acc": 0.8946,
+    "seconds": 218.7
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "gelu",
+    "seed": 4,
+    "final_acc": 0.8954,
+    "best_acc": 0.8975,
+    "seconds": 219.6
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "swish",
+    "seed": 0,
+    "final_acc": 0.8921,
+    "best_acc": 0.8934,
+    "seconds": 218.5
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "swish",
+    "seed": 1,
+    "final_acc": 0.8968,
+    "best_acc": 0.8971,
+    "seconds": 217.3
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "swish",
+    "seed": 2,
+    "final_acc": 0.8978,
+    "best_acc": 0.8982,
+    "seconds": 218.3
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "swish",
+    "seed": 3,
+    "final_acc": 0.8942,
+    "best_acc": 0.8958,
+    "seconds": 220.1
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "swish",
+    "seed": 4,
+    "final_acc": 0.8991,
+    "best_acc": 0.8999,
+    "seconds": 218.8
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "elu",
+    "seed": 0,
+    "final_acc": 0.8951,
+    "best_acc": 0.8964,
+    "seconds": 217.9
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "elu",
+    "seed": 1,
+    "final_acc": 0.8989,
+    "best_acc": 0.8989,
+    "seconds": 218.2
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "elu",
+    "seed": 2,
+    "final_acc": 0.8952,
+    "best_acc": 0.8959,
+    "seconds": 219.5
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "elu",
+    "seed": 3,
+    "final_acc": 0.8953,
+    "best_acc": 0.8953,
+    "seconds": 218.6
+  },
+  {
+    "dataset": "fashionmnist",
+    "activation": "elu",
+    "seed": 4,
+    "final_acc": 0.8982,
+    "best_acc": 0.8991,
+    "seconds": 218.3
+  },
+  {
+    "dataset": "svhn",
+    "activation": "rclu",
+    "seed": 0,
+    "final_acc": 0.9586278426551936,
+    "best_acc": 0.959319299323909,
+    "seconds": 1147.7
+  },
+  {
+    "dataset": "svhn",
+    "activation": "rclu",
+    "seed": 1,
+    "final_acc": 0.9570528580208973,
+    "best_acc": 0.9574754148740012,
+    "seconds": 1181.5
+  },
+  {
+    "dataset": "svhn",
+    "activation": "rclu",
+    "seed": 2,
+    "final_acc": 0.9590888137676705,
+    "best_acc": 0.9600491702519975,
+    "seconds": 709.0
+  },
+  {
+    "dataset": "svhn",
+    "activation": "rclu",
+    "seed": 3,
+    "final_acc": 0.958358942839582,
+    "best_acc": 0.959319299323909,
+    "seconds": 723.0
+  },
+  {
+    "dataset": "svhn",
+    "activation": "rclu",
+    "seed": 4,
+    "final_acc": 0.957859557467732,
+    "best_acc": 0.9589735709895513,
+    "seconds": 776.7
+  },
+  {
+    "dataset": "svhn",
+    "activation": "relu",
+    "seed": 0,
+    "final_acc": 0.958358942839582,
+    "best_acc": 0.958819913952059,
+    "seconds": 521.0
+  },
+  {
+    "dataset": "svhn",
+    "activation": "relu",
+    "seed": 1,
+    "final_acc": 0.958358942839582,
+    "best_acc": 0.9593961278426552,
+    "seconds": 521.8
+  },
+  {
+    "dataset": "svhn",
+    "activation": "relu",
+    "seed": 2,
+    "final_acc": 0.9595497848801475,
+    "best_acc": 0.9607406269207129,
+    "seconds": 521.9
+  },
+  {
+    "dataset": "svhn",
+    "activation": "relu",
+    "seed": 3,
+    "final_acc": 0.9603948985863553,
+    "best_acc": 0.9610095267363246,
+    "seconds": 522.5
+  },
+  {
+    "dataset": "svhn",
+    "activation": "relu",
+    "seed": 4,
+    "final_acc": 0.957360172095882,
+    "best_acc": 0.9581284572833436,
+    "seconds": 577.5
+  },
+  {
+    "dataset": "svhn",
+    "activation": "gelu",
+    "seed": 0,
+    "final_acc": 0.9584741856177013,
+    "best_acc": 0.9596650276582668,
+    "seconds": 586.6
+  },
+  {
+    "dataset": "svhn",
+    "activation": "gelu",
+    "seed": 1,
+    "final_acc": 0.9583973570989551,
+    "best_acc": 0.9585894283958205,
+    "seconds": 586.8
+  },
+  {
+    "dataset": "svhn",
+    "activation": "gelu",
+    "seed": 2,
+    "final_acc": 0.9586662569145666,
+    "best_acc": 0.9589735709895513,
+    "seconds": 582.7
+  },
+  {
+    "dataset": "svhn",
+    "activation": "gelu",
+    "seed": 3,
+    "final_acc": 0.9583973570989551,
+    "best_acc": 0.9595497848801475,
+    "seconds": 584.1
+  },
+  {
+    "dataset": "svhn",
+    "activation": "gelu",
+    "seed": 4,
+    "final_acc": 0.9584357713583282,
+    "best_acc": 0.9597418561770129,
+    "seconds": 583.3
+  },
+  {
+    "dataset": "svhn",
+    "activation": "swish",
+    "seed": 0,
+    "final_acc": 0.9603564843269822,
+    "best_acc": 0.9605869698832207,
+    "seconds": 580.6
+  },
+  {
+    "dataset": "svhn",
+    "activation": "swish",
+    "seed": 1,
+    "final_acc": 0.9582821143208359,
+    "best_acc": 0.9586278426551936,
+    "seconds": 583.3
+  },
+  {
+    "dataset": "svhn",
+    "activation": "swish",
+    "seed": 2,
+    "final_acc": 0.9600107559926244,
+    "best_acc": 0.9604333128457283,
+    "seconds": 584.0
+  },
+  {
+    "dataset": "svhn",
+    "activation": "swish",
+    "seed": 3,
+    "final_acc": 0.9591656422864168,
+    "best_acc": 0.9600875845113707,
+    "seconds": 554.1
+  },
+  {
+    "dataset": "svhn",
+    "activation": "swish",
+    "seed": 4,
+    "final_acc": 0.9579748002458512,
+    "best_acc": 0.9585894283958205,
+    "seconds": 518.6
+  },
+  {
+    "dataset": "svhn",
+    "activation": "elu",
+    "seed": 0,
+    "final_acc": 0.9578979717271051,
+    "best_acc": 0.9579363859864782,
+    "seconds": 520.1
+  },
+  {
+    "dataset": "svhn",
+    "activation": "elu",
+    "seed": 1,
+    "final_acc": 0.9590888137676705,
+    "best_acc": 0.9596266133988937,
+    "seconds": 517.3
+  },
+  {
+    "dataset": "svhn",
+    "activation": "elu",
+    "seed": 2,
+    "final_acc": 0.9595497848801475,
+    "best_acc": 0.9599339274738783,
+    "seconds": 522.0
+  },
+  {
+    "dataset": "svhn",
+    "activation": "elu",
+    "seed": 3,
+    "final_acc": 0.9580132145052244,
+    "best_acc": 0.9584741856177013,
+    "seconds": 525.5
+  },
+  {
+    "dataset": "svhn",
+    "activation": "elu",
+    "seed": 4,
+    "final_acc": 0.9595497848801475,
+    "best_acc": 0.9595497848801475,
+    "seconds": 519.2
+  }
+]

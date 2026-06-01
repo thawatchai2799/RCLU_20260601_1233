@@ -1,0 +1,9 @@
+{
+  "tinyimagenet": {
+    "rectlum10": {
+      "mean": 0.4158,
+      "std": 0.0282
+    },
+    "_ttests": []
+  }
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "dataset": "mnist",
+    "activation": "rclu",
+    "seed": 0,
+    "final_acc": 0.9832,
+    "best_acc": 0.9836,
+    "seconds": 279.0
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rclu",
+    "seed": 1,
+    "final_acc": 0.9823,
+    "best_acc": 0.9828,
+    "seconds": 268.4
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rclu",
+    "seed": 2,
+    "final_acc": 0.9818,
+    "best_acc": 0.9834,
+    "seconds": 241.7
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rclu",
+    "seed": 3,
+    "final_acc": 0.9817,
+    "best_acc": 0.9827,
+    "seconds": 240.7
+  },
+  {
+    "dataset": "mnist",
+    "activation": "rclu",
+    "seed": 4,
+    "final_acc": 0.9829,
+    "best_acc": 0.9831,
+    "seconds": 240.8
+  },
+  {
+    "dataset": "mnist",
+    "activation": "relu",
+    "seed": 0,
+    "final_acc": 0.9835,
+    "best_acc": 0.984,
+    "seconds": 237.9
+  },
+  {
+    "dataset": "mnist",
+    "activation": "relu",
+    "seed": 1,
+    "final_acc": 0.9819,
+    "best_acc": 0.982,
+    "seconds": 238.5
+  },
+  {
+    "dataset": "mnist",
+    "activation": "relu",
+    "seed": 2,
+    "final_acc": 0.9816,
+    "best_acc": 0.9819,
+    "seconds": 238.4
+  },
+  {
+    "dataset": "mnist",
+    "activation": "relu",
+    "seed": 3,
+    "final_acc": 0.9826,
+    "best_acc": 0.9826,
+    "seconds": 238.6
+  },
+  {
+    "dataset": "mnist",
+    "activation": "relu",
+    "seed": 4,
+    "final_acc": 0.983,
+    "best_acc": 0.9831,
+    "seconds": 238.6
+  },
+  {
+    "dataset": "mnist",
+    "activation": "gelu",
+    "seed": 0,
+    "final_acc": 0.9829,
+    "best_acc": 0.9831,
+    "seconds": 234.9
+  },
+  {
+    "dataset": "mnist",
+    "activation": "gelu",
+    "seed": 1,
+    "final_acc": 0.9817,
+    "best_acc": 0.9821,
+    "seconds": 226.0
+  },
+  {
+    "dataset": "mnist",
+    "activation": "gelu",
+    "seed": 2,
+    "final_acc": 0.9824,
+    "best_acc": 0.9827,
+    "seconds": 225.8
+  },
+  {
+    "dataset": "mnist",
+    "activation": "gelu",
+    "seed": 3,
+    "final_acc": 0.9825,
+    "best_acc": 0.9828,
+    "seconds": 225.8
+  },
+  {
+    "dataset": "mnist",
+    "activation": "gelu",
+    "seed": 4,
+    "final_acc": 0.9822,
+    "best_acc": 0.983,
+    "seconds": 226.3
+  },
+  {
+    "dataset": "mnist",
+    "activation": "swish",
+    "seed": 0,
+    "final_acc": 0.9835,
+    "best_acc": 0.9839,
+    "seconds": 226.0
+  },
+  {
+    "dataset": "mnist",
+    "activation": "swish",
+    "seed": 1,
+    "final_acc": 0.9815,
+    "best_acc": 0.982,
+    "seconds": 226.3
+  },
+  {
+    "dataset": "mnist",
+    "activation": "swish",
+    "seed": 2,
+    "final_acc": 0.9832,
+    "best_acc": 0.9833,
+    "seconds": 225.8
+  },
+  {
+    "dataset": "mnist",
+    "activation": "swish",
+    "seed": 3,
+    "final_acc": 0.9837,
+    "best_acc": 0.984,
+    "seconds": 225.0
+  },
+  {
+    "dataset": "mnist",
+    "activation": "swish",
+    "seed": 4,
+    "final_acc": 0.9846,
+    "best_acc": 0.9847,
+    "seconds": 225.0
+  },
+  {
+    "dataset": "mnist",
+    "activation": "elu",
+    "seed": 0,
+    "final_acc": 0.9829,
+    "best_acc": 0.9832,
+    "seconds": 225.7
+  },
+  {
+    "dataset": "mnist",
+    "activation": "elu",
+    "seed": 1,
+    "final_acc": 0.9833,
+    "best_acc": 0.9839,
+    "seconds": 225.3
+  },
+  {
+    "dataset": "mnist",
+    "activation": "elu",
+    "seed": 2,
+    "final_acc": 0.983,
+    "best_acc": 0.9835,
+    "seconds": 225.1
+  },
+  {
+    "dataset": "mnist",
+    "activation": "elu",
+    "seed": 3,
+    "final_acc": 0.9834,
+    "best_acc": 0.9835,
+    "seconds": 225.3
+  },
+  {
+    "dataset": "mnist",
+    "activation": "elu",
+    "seed": 4,
+    "final_acc": 0.9837,
+    "best_acc": 0.9838,
+    "seconds": 225.3
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rclu",
+    "seed": 0,
+    "final_acc": 0.8937,
+    "best_acc": 0.8945,
+    "seconds": 2774.0
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rclu",
+    "seed": 1,
+    "final_acc": 0.8917,
+    "best_acc": 0.8919,
+    "seconds": 2743.0
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rclu",
+    "seed": 2,
+    "final_acc": 0.8911,
+    "best_acc": 0.8917,
+    "seconds": 2756.4
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rclu",
+    "seed": 3,
+    "final_acc": 0.8883,
+    "best_acc": 0.8891,
+    "seconds": 2729.1
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "rclu",
+    "seed": 4,
+    "final_acc": 0.8908,
+    "best_acc": 0.8913,
+    "seconds": 2710.5
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "relu",
+    "seed": 0,
+    "final_acc": 0.8895,
+    "best_acc": 0.8895,
+    "seconds": 1926.4
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "relu",
+    "seed": 1,
+    "final_acc": 0.8878,
+    "best_acc": 0.8889,
+    "seconds": 1928.5
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "relu",
+    "seed": 2,
+    "final_acc": 0.8923,
+    "best_acc": 0.8923,
+    "seconds": 1926.9
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "relu",
+    "seed": 3,
+    "final_acc": 0.8871,
+    "best_acc": 0.8871,
+    "seconds": 1931.2
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "relu",
+    "seed": 4,
+    "final_acc": 0.8893,
+    "best_acc": 0.8894,
+    "seconds": 1929.6
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "gelu",
+    "seed": 0,
+    "final_acc": 0.8941,
+    "best_acc": 0.8944,
+    "seconds": 2022.1
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "gelu",
+    "seed": 1,
+    "final_acc": 0.8919,
+    "best_acc": 0.8934,
+    "seconds": 1990.0
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "gelu",
+    "seed": 2,
+    "final_acc": 0.8954,
+    "best_acc": 0.8968,
+    "seconds": 1977.8
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "gelu",
+    "seed": 3,
+    "final_acc": 0.8892,
+    "best_acc": 0.8908,
+    "seconds": 2028.3
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "gelu",
+    "seed": 4,
+    "final_acc": 0.8929,
+    "best_acc": 0.8929,
+    "seconds": 2033.1
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "swish",
+    "seed": 0,
+    "final_acc": 0.8957,
+    "best_acc": 0.8964,
+    "seconds": 1980.8
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "swish",
+    "seed": 1,
+    "final_acc": 0.8968,
+    "best_acc": 0.8968,
+    "seconds": 1993.6
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "swish",
+    "seed": 2,
+    "final_acc": 0.8974,
+    "best_acc": 0.8974,
+    "seconds": 1971.2
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "swish",
+    "seed": 3,
+    "final_acc": 0.8958,
+    "best_acc": 0.8968,
+    "seconds": 1970.5
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "swish",
+    "seed": 4,
+    "final_acc": 0.8948,
+    "best_acc": 0.8954,
+    "seconds": 1978.9
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "elu",
+    "seed": 0,
+    "final_acc": 0.879,
+    "best_acc": 0.8792,
+    "seconds": 2061.9
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "elu",
+    "seed": 1,
+    "final_acc": 0.8803,
+    "best_acc": 0.8814,
+    "seconds": 2061.6
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "elu",
+    "seed": 2,
+    "final_acc": 0.8853,
+    "best_acc": 0.8853,
+    "seconds": 2055.2
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "elu",
+    "seed": 3,
+    "final_acc": 0.8821,
+    "best_acc": 0.8835,
+    "seconds": 2076.3
+  },
+  {
+    "dataset": "cifar10",
+    "activation": "elu",
+    "seed": 4,
+    "final_acc": 0.8847,
+    "best_acc": 0.8857,
+    "seconds": 2022.0
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rclu",
+    "seed": 0,
+    "final_acc": 0.6087,
+    "best_acc": 0.6087,
+    "seconds": 2791.6
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rclu",
+    "seed": 1,
+    "final_acc": 0.6104,
+    "best_acc": 0.6108,
+    "seconds": 2756.4
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rclu",
+    "seed": 2,
+    "final_acc": 0.6026,
+    "best_acc": 0.6041,
+    "seconds": 2735.4
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rclu",
+    "seed": 3,
+    "final_acc": 0.6057,
+    "best_acc": 0.6094,
+    "seconds": 2708.0
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "rclu",
+    "seed": 4,
+    "final_acc": 0.6061,
+    "best_acc": 0.6081,
+    "seconds": 2749.3
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "relu",
+    "seed": 0,
+    "final_acc": 0.5726,
+    "best_acc": 0.5729,
+    "seconds": 1969.1
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "relu",
+    "seed": 1,
+    "final_acc": 0.5803,
+    "best_acc": 0.5813,
+    "seconds": 1957.7
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "relu",
+    "seed": 2,
+    "final_acc": 0.578,
+    "best_acc": 0.578,
+    "seconds": 1952.8
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "relu",
+    "seed": 3,
+    "final_acc": 0.5764,
+    "best_acc": 0.5764,
+    "seconds": 1947.8
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "relu",
+    "seed": 4,
+    "final_acc": 0.5705,
+    "best_acc": 0.5706,
+    "seconds": 1941.0
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "gelu",
+    "seed": 0,
+    "final_acc": 0.6233,
+    "best_acc": 0.6275,
+    "seconds": 2013.7
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "gelu",
+    "seed": 1,
+    "final_acc": 0.6302,
+    "best_acc": 0.631,
+    "seconds": 2059.6
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "gelu",
+    "seed": 2,
+    "final_acc": 0.631,
+    "best_acc": 0.631,
+    "seconds": 428.0
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "gelu",
+    "seed": 3,
+    "final_acc": 0.6289,
+    "best_acc": 0.6293,
+    "seconds": 503.6
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "gelu",
+    "seed": 4,
+    "final_acc": 0.6181,
+    "best_acc": 0.6181,
+    "seconds": 449.9
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "swish",
+    "seed": 0,
+    "final_acc": 0.6346,
+    "best_acc": 0.6351,
+    "seconds": 441.7
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "swish",
+    "seed": 1,
+    "final_acc": 0.6428,
+    "best_acc": 0.6428,
+    "seconds": 441.3
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "swish",
+    "seed": 2,
+    "final_acc": 0.6379,
+    "best_acc": 0.6379,
+    "seconds": 439.9
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "swish",
+    "seed": 3,
+    "final_acc": 0.6375,
+    "best_acc": 0.6385,
+    "seconds": 440.4
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "swish",
+    "seed": 4,
+    "final_acc": 0.6385,
+    "best_acc": 0.6392,
+    "seconds": 428.0
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "elu",
+    "seed": 0,
+    "final_acc": 0.6244,
+    "best_acc": 0.6278,
+    "seconds": 427.9
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "elu",
+    "seed": 1,
+    "final_acc": 0.6205,
+    "best_acc": 0.6206,
+    "seconds": 430.3
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "elu",
+    "seed": 2,
+    "final_acc": 0.6269,
+    "best_acc": 0.6269,
+    "seconds": 428.7
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "elu",
+    "seed": 3,
+    "final_acc": 0.6203,
+    "best_acc": 0.622,
+    "seconds": 429.1
+  },
+  {
+    "dataset": "cifar100",
+    "activation": "elu",
+    "seed": 4,
+    "final_acc": 0.6235,
+    "best_acc": 0.6236,
+    "seconds": 428.3
+  }
+]

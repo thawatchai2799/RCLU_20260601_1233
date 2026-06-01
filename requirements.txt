@@ -1,0 +1,15 @@
+# RCLU — Python dependencies
+#
+# For GPU support, install the PyTorch build that matches your CUDA version
+# from https://pytorch.org/get-started/locally/ BEFORE running this file
+# (or instead of the torch/torchvision lines below).
+
+# --- required by all experiment scripts ---
+torch>=1.12
+torchvision>=0.13
+numpy>=1.21
+scipy>=1.7
+pandas>=1.3
+
+# --- optional: only needed to regenerate the figures ---
+matplotlib>=3.5

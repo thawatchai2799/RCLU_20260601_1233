@@ -1,0 +1,39 @@
+{
+  "tinyimagenet": {
+    "rcluw8": {
+      "mean": 0.4876,
+      "std": 0.0024
+    },
+    "swish": {
+      "mean": 0.4876,
+      "std": 0.0043
+    },
+    "gelu": {
+      "mean": 0.4878,
+      "std": 0.0043
+    },
+    "_ttests": [
+      {
+        "pair": "rcluw8 vs swish",
+        "mean_a": 0.4876,
+        "mean_b": 0.4876,
+        "p_value": 0.9752,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "rcluw8 vs gelu",
+        "mean_a": 0.4876,
+        "mean_b": 0.4878,
+        "p_value": 0.938,
+        "verdict": "no_consistent_difference"
+      },
+      {
+        "pair": "swish vs gelu",
+        "mean_a": 0.4876,
+        "mean_b": 0.4878,
+        "p_value": 0.929,
+        "verdict": "no_consistent_difference"
+      }
+    ]
+  }
+}

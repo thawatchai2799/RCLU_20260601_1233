@@ -1,0 +1,6 @@
+dataset,activation,seed,final_acc,best_acc,seconds
+tinyimagenet,rectlum10,0,0.4384,0.4402,4224.8
+tinyimagenet,rectlum10,1,0.4344,0.4349,4215.1
+tinyimagenet,rectlum10,2,0.4299,0.4308,4150.0
+tinyimagenet,rectlum10,3,0.3617,0.3631,4050.9
+tinyimagenet,rectlum10,4,0.4146,0.4153,4070.0
